@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Finance Final</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header class="animate__animated animate__fadeIn">
+        <h1><i class="fa-solid fa-bolt"></i> Neon Finance Final</h1>
+    </header>
+
+    <div class="glass-card salary-card animate__animated animate__fadeInDown">
+        <div class="salary-header">
+            <span class="salary-title">MI SUELDO MENSUAL</span>
+            <button onclick="setSalary()" class="btn-edit">EDITAR</button>
+        </div>
+        <div style="font-size: 1.5rem; font-weight: 600;" id="display-salary">$0.00</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="salary-bar"></div>
+        </div>
+        <div style="font-size: 0.7rem; color: var(--neon-green);" id="remaining-text">Disponible: $0.00</div>
+        <button onclick="quickAddSalary()" class="btn-quick-salary">+ COBRAR SUELDO ESTE MES</button>
+    </div>
+
+    <div class="glass-card animate__animated animate__fadeInUp">
+        <label style="font-size: 0.8rem; color: var(--neon-blue);"><i class="fa-solid fa-calendar"></i> Consultar Fecha:</label>
+        <input type="date" id="filter-date">
+        <div id="chart-container">
+            <canvas id="dayChart"></canvas>
+        </div>
+    </div>
+
+    <div class="glass-card animate__animated animate__fadeInUp">
+        <h3 style="margin-top:0; font-size: 1rem;"><i class="fa-solid fa-plus-circle"></i> Nuevo Registro</h3>
+        <form id="finance-form">
+            <input type="date" id="entry-date" required>
+            <input type="text" id="entry-desc" placeholder="Descripción" required>
+            <select id="entry-cat">
+                <option value="💰 Sueldo">💰 Sueldo</option>
+                <option value="🍔 Comida">🍔 Comida</option>
+                <option value="🚗 Transporte">🚗 Transporte</option>
+                <option value="🎓 Estudios">🎓 Estudios</option>
+                <option value="🛠️ Hardware">🛠️ PC / Hardware</option>
+                <option value="📦 Negocio">📦 Negocio</option>
+                <option value="✨ Ocio">✨ Ocio / Salidas</option>
+                <option value="🏠 Hogar">🏠 Hogar / Servicios</option>
+                <option value="🩺 Salud">🩺 Salud / Farmacia</option>
+                <option value="📦 Otros">📦 Otros</option>
+            </select>
+            
+            <label class="label-amount">Monto y Tipo de Movimiento</label>
+            <div class="amount-type-group">
+                <div style="flex: 1.2;">
+                    <input type="number" id="entry-amount" placeholder="0.00" step="0.01" required inputmode="decimal">
+                </div>
+                <div class="type-toggle-container">
+                    <input type="hidden" id="entry-type" value="expense">
+                    <button type="button" class="btn-toggle active" data-type="expense" id="btn-expense">
+                        <i class="fa-solid fa-arrow-trend-down"></i> Gasto
+                    </button>
+                    <button type="button" class="btn-toggle" data-type="income" id="btn-income">
+                        <i class="fa-solid fa-arrow-trend-up"></i> Ingreso
+                    </button>
+                </div>
+            </div>
+            <button type="submit" id="main-btn" class="btn-primary">REGISTRAR AHORA</button>
+        </form>
+    </div>
+
+    <div class="glass-card animate__animated animate__fadeInUp">
+        <h3 style="margin:0 0 10px 0; font-size: 1rem;">Historial del Día</h3>
+        <div id="history-list"></div>
+        <div class="actions-grid">
+            <button onclick="exportCSV()" class="btn-action"><i class="fa-solid fa-file-excel"></i> EXCEL</button>
+            <button onclick="clearAll()" class="btn-action btn-danger"><i class="fa-solid fa-trash"></i> BORRAR</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
